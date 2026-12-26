@@ -31,8 +31,8 @@
 typedef struct ScbEntry
 {
   long score;
-  char line1[160];
-  char line2[160];
+  char line1[192];
+  char line2[192];
 } ScbEntry;
 
 void

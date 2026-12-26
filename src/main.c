@@ -827,7 +827,7 @@ update_position (int old_x, int old_y)
 void
 version_info (void)
 {
-  char buf[96];
+  char buf[160];
   long total
       = doom_player.eps + doom_player.bonus_score + doom_player.item_score;
 
@@ -1771,7 +1771,7 @@ toggle_option (void)
 static void
 show_statistics (void)
 {
-  char buf[96];
+  char buf[160];
   long total
       = doom_player.eps + doom_player.bonus_score + doom_player.item_score;
   int visited = 0;

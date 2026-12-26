@@ -9,6 +9,7 @@ on:
     branches: ["**"]
     tags: ["v*"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -155,9 +156,224 @@ jobs:
           name: dd26-netbsd-amd64
           path: dd26-netbsd-amd64.tar.gz
 
+  cross-compile:
+    name: Linux Cross - ${{ matrix.name }} (${{ matrix.triplet }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ARMv7 hard-float
+            slug: armhf
+            package: gcc-arm-linux-gnueabihf
+            compiler: arm-linux-gnueabihf-gcc
+            triplet: arm-linux-gnueabihf
+          - name: AArch64 (static)
+            slug: aarch64-static
+            package: gcc-aarch64-linux-gnu
+            compiler: aarch64-linux-gnu-gcc
+            triplet: aarch64-linux-gnu
+          - name: MIPS big-endian
+            slug: mips
+            package: gcc-mips-linux-gnu
+            compiler: mips-linux-gnu-gcc
+            triplet: mips-linux-gnu
+          - name: MIPS little-endian
+            slug: mipsel
+            package: gcc-mipsel-linux-gnu
+            compiler: mipsel-linux-gnu-gcc
+            triplet: mipsel-linux-gnu
+          - name: MIPS64 big-endian
+            slug: mips64
+            package: gcc-mips64-linux-gnuabi64
+            compiler: mips64-linux-gnuabi64-gcc
+            triplet: mips64-linux-gnuabi64
+          - name: MIPS64 little-endian
+            slug: mips64el
+            package: gcc-mips64el-linux-gnuabi64
+            compiler: mips64el-linux-gnuabi64-gcc
+            triplet: mips64el-linux-gnuabi64
+          - name: PowerPC 32-bit
+            slug: powerpc
+            package: gcc-powerpc-linux-gnu
+            compiler: powerpc-linux-gnu-gcc
+            triplet: powerpc-linux-gnu
+          - name: PowerPC64 big-endian
+            slug: powerpc64
+            package: gcc-powerpc64-linux-gnu
+            compiler: powerpc64-linux-gnu-gcc
+            triplet: powerpc64-linux-gnu
+          - name: PowerPC64 little-endian
+            slug: powerpc64le
+            package: gcc-powerpc64le-linux-gnu
+            compiler: powerpc64le-linux-gnu-gcc
+            triplet: powerpc64le-linux-gnu
+          - name: SPARC64
+            slug: sparc64
+            package: gcc-sparc64-linux-gnu
+            compiler: sparc64-linux-gnu-gcc
+            triplet: sparc64-linux-gnu
+          - name: IBM System z (s390x)
+            slug: s390x
+            package: gcc-s390x-linux-gnu
+            compiler: s390x-linux-gnu-gcc
+            triplet: s390x-linux-gnu
+          - name: RISC-V 64
+            slug: riscv64
+            package: gcc-riscv64-linux-gnu
+            compiler: riscv64-linux-gnu-gcc
+            triplet: riscv64-linux-gnu
+          - name: Motorola 680x0
+            slug: m68k
+            package: gcc-m68k-linux-gnu
+            compiler: m68k-linux-gnu-gcc
+            triplet: m68k-linux-gnu
+          - name: HP PA-RISC
+            slug: hppa
+            package: gcc-hppa-linux-gnu
+            compiler: hppa-linux-gnu-gcc
+            triplet: hppa-linux-gnu
+          - name: DEC Alpha
+            slug: alpha
+            package: gcc-alpha-linux-gnu
+            compiler: alpha-linux-gnu-gcc
+            triplet: alpha-linux-gnu
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install cross compiler and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential make ncurses-bin curl ca-certificates file \
+            ${{ matrix.package }}
+
+      - name: Cache cross-built static ncurses
+        id: cache-ncurses
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ncurses-${{ matrix.triplet }}
+          key: ncurses-6.5-static-${{ matrix.triplet }}
+
+      - name: Build static ncurses for ${{ matrix.triplet }}
+        if: steps.cache-ncurses.outputs.cache-hit != 'true'
+        env:
+          CC: ${{ matrix.compiler }}
+          NCURSES_PREFIX: /tmp/ncurses-${{ matrix.triplet }}
+        run: |
+          set -eu
+          mkdir -p /tmp/ncurses-src
+          cd /tmp/ncurses-src
+          curl -fsSL --retry 3 https://ftpmirror.gnu.org/ncurses/ncurses-6.5.tar.gz -o ncurses-6.5.tar.gz \
+            || curl -fsSL --retry 3 https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz -o ncurses-6.5.tar.gz
+          tar -xzf ncurses-6.5.tar.gz
+          cd ncurses-6.5
+          CC="$CC" CFLAGS="-O2" ./configure \
+            --host="${{ matrix.triplet }}" \
+            --prefix="$NCURSES_PREFIX" \
+            --with-build-cc=gcc \
+            --without-cxx \
+            --without-cxx-binding \
+            --without-ada \
+            --without-manpages \
+            --without-progs \
+            --without-tests \
+            --without-debug \
+            --without-shared \
+            --without-dlsym \
+            --without-gpm \
+            --without-pcre2 \
+            --with-normal \
+            --with-fallbacks=vt100,vt220,xterm,xterm-256color,linux,ansi,screen
+          make -j"$(nproc)" libs
+          make install.libs install.includes
+
+      - name: Cross-compile and link dd26 (strict ANSI C89)
+        env:
+          CC: ${{ matrix.compiler }}
+          NCURSES_PREFIX: /tmp/ncurses-${{ matrix.triplet }}
+        run: |
+          set -eu
+          "$CC" --version
+          "$CC" -dumpmachine
+          make CC="$CC" \
+            CPPFLAGS="-Isrc -isystem $NCURSES_PREFIX/include" \
+            LDFLAGS="-static" \
+            CURSES_LIBS="$NCURSES_PREFIX/lib/libncurses.a" \
+          || make CC="$CC" \
+            CPPFLAGS="-Isrc -isystem $NCURSES_PREFIX/include" \
+            LDFLAGS="" \
+            CURSES_LIBS="$NCURSES_PREFIX/lib/libncurses.a"
+          file dd26
+
+      - name: Package self-contained release archive
+        run: |
+          set -eu
+          mkdir -p dist/dd26
+          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
+          tar -czf dd26-linux-${{ matrix.slug }}.tar.gz -C dist dd26
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-linux-${{ matrix.slug }}
+          path: dd26-linux-${{ matrix.slug }}.tar.gz
+
+  # VAX / NetBSD ELF (optional self-hosted toolchain).
+  # Configure a self-hosted Linux runner with vax-netbsdelf-gcc and a
+  # NetBSD/VAX sysroot containing libc + curses, then set repository variables:
+  #   ENABLE_VAX_CROSS=true
+  #   VAX_SYSROOT=/path/to/netbsd-vax-sysroot
+  vax-cross-compile:
+    name: NetBSD Cross - VAX (vax-netbsdelf)
+    if: ${{ vars.ENABLE_VAX_CROSS == 'true' }}
+    runs-on: [self-hosted, linux, vax-cross]
+    env:
+      CC: vax-netbsdelf-gcc
+      VAX_SYSROOT: ${{ vars.VAX_SYSROOT }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify VAX toolchain and sysroot
+        run: |
+          set -eu
+          command -v "$CC"
+          test -n "$VAX_SYSROOT"
+          test -d "$VAX_SYSROOT/usr/include"
+          "$CC" --version
+          "$CC" -dumpmachine
+
+      - name: Cross-compile and link dd26 for VAX
+        run: |
+          set -eu
+          make CC="$CC" \
+            CPPFLAGS="-Isrc --sysroot=$VAX_SYSROOT" \
+            LDFLAGS="--sysroot=$VAX_SYSROOT" \
+            CURSES_LIBS="-lcurses"
+          file dd26
+
+      - name: Package self-contained release archive
+        run: |
+          set -eu
+          mkdir -p dist/dd26
+          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
+          tar -czf dd26-netbsd-vax.tar.gz -C dist dd26
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-netbsd-vax
+          path: dd26-netbsd-vax.tar.gz
+
   release:
-    needs: [linux, windows, freebsd, openbsd, netbsd]
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows, freebsd, openbsd, netbsd, cross-compile, vax-cross-compile]
+    if: >-
+      always() &&
+      startsWith(github.ref, 'refs/tags/') &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     steps:
       - name: Download all release artifacts
