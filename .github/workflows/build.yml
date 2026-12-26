@@ -47,7 +47,7 @@ jobs:
         if: matrix.pkg
         run: |
           mkdir -p dist/dd26
-          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB DOOM.LOG DOOM.DAT dist/dd26/
+          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
           tar -czf dd26-linux-${{ matrix.arch }}.tar.gz -C dist dd26
       - name: Upload artifact
         if: matrix.pkg
@@ -62,7 +62,7 @@ jobs:
         include:
           - runner: macos-14
             arch: arm64
-          - runner: macos-13
+          - runner: macos-15-intel
             arch: x86_64
     runs-on: ${{ matrix.runner }}
     steps:
@@ -72,7 +72,7 @@ jobs:
       - name: Package release archive
         run: |
           mkdir -p dist/dd26
-          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB DOOM.LOG DOOM.DAT dist/dd26/
+          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
           tar -czf dd26-macos-${{ matrix.arch }}.tar.gz -C dist dd26
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -107,7 +107,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist\dd26 | Out-Null
-          Copy-Item dd26.exe, README.md, LICENSE, DOOM.HLP, DOOM.OPT, DOOM.SCB, DOOM.LOG, DOOM.DAT dist\dd26\
+          Copy-Item dd26.exe, README.md, LICENSE, DOOM.HLP, DOOM.OPT, DOOM.SCB dist\dd26\
           $dll = "$env:VCPKG_INSTALLATION_ROOT\installed\${{ matrix.triplet }}\bin\pdcurses.dll"
           if (Test-Path $dll) { Copy-Item $dll dist\dd26\ }
           Compress-Archive -Path dist\dd26\* -DestinationPath dd26-windows-${{ matrix.arch }}.zip -Force
@@ -117,40 +117,68 @@ jobs:
           name: dd26-windows-${{ matrix.arch }}
           path: dd26-windows-${{ matrix.arch }}.zip
 
-  bsd:
-    strategy:
-      matrix:
-        include:
-          - name: FreeBSD
-            slug: freebsd-amd64
-            action: vmactions/freebsd-vm@v1
-          - name: OpenBSD
-            slug: openbsd-amd64
-            action: vmactions/openbsd-vm@v1
-          - name: NetBSD
-            slug: netbsd-amd64
-            action: vmactions/netbsd-vm@v1
-    name: ${{ matrix.name }}
+  freebsd:
+    name: FreeBSD
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build and package on ${{ matrix.name }}
-        uses: ${{ matrix.action }}
+      - name: Build and package on FreeBSD
+        uses: vmactions/freebsd-vm@v1
         with:
           usesh: true
           run: |
             make
             mkdir -p dist/dd26
-            cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB DOOM.LOG DOOM.DAT dist/dd26/
-            tar -czf dd26-${{ matrix.slug }}.tar.gz -C dist dd26
+            cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
+            tar -czf dd26-freebsd-amd64.tar.gz -C dist dd26
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dd26-${{ matrix.slug }}
-          path: dd26-${{ matrix.slug }}.tar.gz
+          name: dd26-freebsd-amd64
+          path: dd26-freebsd-amd64.tar.gz
+
+  openbsd:
+    name: OpenBSD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package on OpenBSD
+        uses: vmactions/openbsd-vm@v1
+        with:
+          usesh: true
+          run: |
+            make
+            mkdir -p dist/dd26
+            cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
+            tar -czf dd26-openbsd-amd64.tar.gz -C dist dd26
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-openbsd-amd64
+          path: dd26-openbsd-amd64.tar.gz
+
+  netbsd:
+    name: NetBSD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package on NetBSD
+        uses: vmactions/netbsd-vm@v1
+        with:
+          usesh: true
+          run: |
+            make
+            mkdir -p dist/dd26
+            cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB dist/dd26/
+            tar -czf dd26-netbsd-amd64.tar.gz -C dist dd26
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-netbsd-amd64
+          path: dd26-netbsd-amd64.tar.gz
 
   release:
-    needs: [linux, macos, windows, bsd]
+    needs: [linux, macos, windows, freebsd, openbsd, netbsd]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:

@@ -1,6 +1,6 @@
 # DoomsDay 2000 (`DOOM v1.0c`)
 
-[![Build Status](https://github.com/OWNER/REPO/actions/workflows/build.yml/badge.svg)](.github/workflows/build.yml)
+[![Build Status](https://github.com/atsb/DoomsDay2026/actions/workflows/build.yml/badge.svg)](https://github.com/atsb/DoomsDay2026/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Standard: ANSI C89](https://img.shields.io/badge/Standard-ANSI%20C89-brightgreen.svg)](#building)
 [![Platforms: Windows | Linux | macOS | BSD](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20BSD-lightgrey.svg)](#platform--compiler-matrix)
