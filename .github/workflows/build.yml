@@ -254,7 +254,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /tmp/ncurses-${{ matrix.triplet }}
-          key: ncurses-6.5-static-v2-${{ matrix.triplet }}
+          key: ncurses-6.5-static-v3-${{ matrix.triplet }}
 
       - name: Build static ncurses for ${{ matrix.triplet }}
         if: steps.cache-ncurses.outputs.cache-hit != 'true'
@@ -287,6 +287,8 @@ jobs:
             --without-gpm \
             --without-pcre2 \
             --with-normal \
+            --disable-widec \
+            --enable-overwrite \
             --disable-stripping \
             --with-fallbacks=vt100,vt220,xterm,xterm-256color,linux,ansi,screen
           make -j"$(nproc)"
