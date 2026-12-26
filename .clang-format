@@ -11,3 +11,4 @@ AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
 SortIncludes: Never
 ReflowComments: false
+BreakStringLiterals: false

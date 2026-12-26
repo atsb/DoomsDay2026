@@ -44,7 +44,15 @@ if not exist "%VCVARS%" (
     exit /b 1
 )
 
-call "%VCVARS%" %ARCH%
+set "VCARCH=%ARCH%"
+if /I "%ARCH%"=="arm64" (
+    if /I not "%PROCESSOR_ARCHITECTURE%"=="ARM64" set "VCARCH=amd64_arm64"
+)
+if /I "%ARCH%"=="x86" (
+    if /I "%PROCESSOR_ARCHITECTURE%"=="AMD64" set "VCARCH=amd64_x86"
+)
+
+call "%VCVARS%" %VCARCH%
 if errorlevel 1 exit /b 1
 
 if "%ARCH%"=="x86" (

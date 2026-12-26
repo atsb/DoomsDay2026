@@ -1,4 +1,4 @@
-# DoomsDay 2026
+# DoomsDay 2000 (`DOOM v1.0c`)
 
 [![Build Status](https://github.com/atsb/DoomsDay2026/actions/workflows/build.yml/badge.svg)](https://github.com/atsb/DoomsDay2026/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)

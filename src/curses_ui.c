@@ -173,7 +173,8 @@ displaywc (int ch)
           chtype out = (chtype)(ch & 0xff);
           if (colors_active && (cur_attr & A_REVERSE) != 0)
             {
-              out |= (cur_attr & A_BLINK) | (chtype)COLOR_PAIR (1);
+              int pair_attr = COLOR_PAIR (1);
+              out |= (cur_attr & A_BLINK) | (chtype)pair_attr;
             }
           else
             {
@@ -468,7 +469,7 @@ prompt_string (const char *prompt, char *out, int max_len)
           && plen + len < DOOM_SCREEN_COLS - 1)
         {
           out[len++] = (char)ch;
-          mvaddch (DOOM_SCREEN_ROWS - 1, plen + len - 1, ch);
+          mvaddch (DOOM_SCREEN_ROWS - 1, plen + len - 1, (chtype)ch);
           refresh ();
         }
     }

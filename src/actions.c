@@ -89,7 +89,7 @@ void
 action_inventory (void)
 {
   int i;
-  char buf[80];
+  char buf[128];
 
   if (doom_player.inv_count == 0)
     {
@@ -1727,7 +1727,7 @@ action_recharge_object (void)
 void
 action_show_time (void)
 {
-  char buf[96];
+  char buf[128];
   sprintf (buf, "Turns elapsed: %d  |  Mission #%d  |  Credits: %d (Bank: %ld)",
            doom_player.turns, doom_mission, player_credits (),
            doom_player.bank_credits);

@@ -1507,21 +1507,21 @@ const unsigned char doom_bem_spawn_table[78]
         52U, 54U, 48U, 57U, 55U, 56U, 58U, 57U, 57U, 60U, 57U, 57U, 55U };
 
 /* Terrain descriptions */
-const char *const doom_terrain_long[13]
-    = { "a floor section",
-        "a rather vile looking expanse of industrial waste fluids",
-        "a nondescript section of wall",
-        "a door",
-        "an open door",
-        "a large hole in the floor",
-        "a stairway up",
-        "a stairway down",
-        "a section of flooring - with a discreet MegaTech Floater Pad",
-        "a section of flooring - with a discreet MegaTech Floater Pad",
-        "a section of flooring - with a discreet MegaTech OmniFlow Lattice",
-        "a section of wall, made of an unknown substance, with a large hole at "
-        "its base",
-        "a section of flooring - with a discreet MegaTech Jaunt Plate" };
+const char *const doom_terrain_long[13] = {
+  "a floor section",
+  "a rather vile looking expanse of industrial waste fluids",
+  "a nondescript section of wall",
+  "a door",
+  "an open door",
+  "a large hole in the floor",
+  "a stairway up",
+  "a stairway down",
+  "a section of flooring - with a discreet MegaTech Floater Pad",
+  "a section of flooring - with a discreet MegaTech Floater Pad",
+  "a section of flooring - with a discreet MegaTech OmniFlow Lattice",
+  "a section of wall, made of an unknown substance, with a large hole at its base",
+  "a section of flooring - with a discreet MegaTech Jaunt Plate"
+};
 
 const char *const doom_terrain_short[13] = { "empty flooring",
                                              "industrial waste fluids",

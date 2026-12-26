@@ -279,7 +279,7 @@ void
 place_bank (void)
 {
   int ans;
-  char buf[80];
+  char buf[128];
 
   displaym ("You have found a First National Bank terminal");
   sprintf (buf,
