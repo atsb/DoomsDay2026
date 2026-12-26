@@ -1,0 +1,13 @@
+BasedOnStyle: GNU
+Language: Cpp
+Standard: c++03
+ColumnLimit: 80
+IndentWidth: 2
+UseTab: Never
+BreakBeforeBraces: GNU
+SpaceBeforeParens: Always
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+SortIncludes: Never
+ReflowComments: false

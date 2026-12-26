@@ -1,0 +1,286 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0001012B00000100000001 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002012B00000100000001 /* main.c */; };
+		AA0001022B00000100000001 /* data.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002022B00000100000001 /* data.c */; };
+		AA0001032B00000100000001 /* help_data.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002032B00000100000001 /* help_data.c */; };
+		AA0001042B00000100000001 /* plans.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002042B00000100000001 /* plans.c */; };
+		AA0001052B00000100000001 /* math_util.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002052B00000100000001 /* math_util.c */; };
+		AA0001062B00000100000001 /* curses_ui.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002062B00000100000001 /* curses_ui.c */; };
+		AA0001072B00000100000001 /* help.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002072B00000100000001 /* help.c */; };
+		AA0001082B00000100000001 /* score.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002082B00000100000001 /* score.c */; };
+		AA0001092B00000100000001 /* move.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002092B00000100000001 /* move.c */; };
+		AA00010A2B00000100000001 /* maze.c in Sources */ = {isa = PBXBuildFile; fileRef = AA00020A2B00000100000001 /* maze.c */; };
+		AA00010B2B00000100000001 /* bem.c in Sources */ = {isa = PBXBuildFile; fileRef = AA00020B2B00000100000001 /* bem.c */; };
+		AA00010C2B00000100000001 /* things.c in Sources */ = {isa = PBXBuildFile; fileRef = AA00020C2B00000100000001 /* things.c */; };
+		AA00010D2B00000100000001 /* actions.c in Sources */ = {isa = PBXBuildFile; fileRef = AA00020D2B00000100000001 /* actions.c */; };
+		AA00010E2B00000100000001 /* places.c in Sources */ = {isa = PBXBuildFile; fileRef = AA00020E2B00000100000001 /* places.c */; };
+		AA00010F2B00000100000001 /* misc.c in Sources */ = {isa = PBXBuildFile; fileRef = AA00020F2B00000100000001 /* misc.c */; };
+		AA0001102B00000100000001 /* check.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0002102B00000100000001 /* check.c */; };
+		AA0001112B00000100000001 /* libncurses.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0002122B00000100000001 /* libncurses.tbd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA0002002B00000100000001 /* dd26 */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = dd26; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0002012B00000100000001 /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
+		AA0002022B00000100000001 /* data.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = data.c; sourceTree = "<group>"; };
+		AA0002032B00000100000001 /* help_data.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = help_data.c; sourceTree = "<group>"; };
+		AA0002042B00000100000001 /* plans.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = plans.c; sourceTree = "<group>"; };
+		AA0002052B00000100000001 /* math_util.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = math_util.c; sourceTree = "<group>"; };
+		AA0002062B00000100000001 /* curses_ui.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = curses_ui.c; sourceTree = "<group>"; };
+		AA0002072B00000100000001 /* help.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = help.c; sourceTree = "<group>"; };
+		AA0002082B00000100000001 /* score.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = score.c; sourceTree = "<group>"; };
+		AA0002092B00000100000001 /* move.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = move.c; sourceTree = "<group>"; };
+		AA00020A2B00000100000001 /* maze.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = maze.c; sourceTree = "<group>"; };
+		AA00020B2B00000100000001 /* bem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = bem.c; sourceTree = "<group>"; };
+		AA00020C2B00000100000001 /* things.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = things.c; sourceTree = "<group>"; };
+		AA00020D2B00000100000001 /* actions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = actions.c; sourceTree = "<group>"; };
+		AA00020E2B00000100000001 /* places.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = places.c; sourceTree = "<group>"; };
+		AA00020F2B00000100000001 /* misc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = misc.c; sourceTree = "<group>"; };
+		AA0002102B00000100000001 /* check.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = check.c; sourceTree = "<group>"; };
+		AA0002112B00000100000001 /* doom.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = doom.h; sourceTree = "<group>"; };
+		AA0002122B00000100000001 /* libncurses.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libncurses.tbd; path = usr/lib/libncurses.tbd; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0003002B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0001112B00000100000001 /* libncurses.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0004002B00000100000001 = {
+			isa = PBXGroup;
+			children = (
+				AA0004012B00000100000001 /* src */,
+				AA0004022B00000100000001 /* Frameworks */,
+				AA0004032B00000100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0004012B00000100000001 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				AA0002112B00000100000001 /* doom.h */,
+				AA0002012B00000100000001 /* main.c */,
+				AA0002022B00000100000001 /* data.c */,
+				AA0002032B00000100000001 /* help_data.c */,
+				AA0002042B00000100000001 /* plans.c */,
+				AA0002052B00000100000001 /* math_util.c */,
+				AA0002062B00000100000001 /* curses_ui.c */,
+				AA0002072B00000100000001 /* help.c */,
+				AA0002082B00000100000001 /* score.c */,
+				AA0002092B00000100000001 /* move.c */,
+				AA00020A2B00000100000001 /* maze.c */,
+				AA00020B2B00000100000001 /* bem.c */,
+				AA00020C2B00000100000001 /* things.c */,
+				AA00020D2B00000100000001 /* actions.c */,
+				AA00020E2B00000100000001 /* places.c */,
+				AA00020F2B00000100000001 /* misc.c */,
+				AA0002102B00000100000001 /* check.c */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		AA0004022B00000100000001 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AA0002122B00000100000001 /* libncurses.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AA0004032B00000100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0002002B00000100000001 /* dd26 */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0005002B00000100000001 /* dd26 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0006002B00000100000001 /* Build configuration list for PBXNativeTarget "dd26" */;
+			buildPhases = (
+				AA0007002B00000100000001 /* Sources */,
+				AA0003002B00000100000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = dd26;
+			productName = dd26;
+			productReference = AA0002002B00000100000001 /* dd26 */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0008002B00000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = AA0006012B00000100000001 /* Build configuration list for PBXProject "DoomsDay2000" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = AA0004002B00000100000001;
+			productRefGroup = AA0004032B00000100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0005002B00000100000001 /* dd26 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA0007002B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0001012B00000100000001 /* main.c in Sources */,
+				AA0001022B00000100000001 /* data.c in Sources */,
+				AA0001032B00000100000001 /* help_data.c in Sources */,
+				AA0001042B00000100000001 /* plans.c in Sources */,
+				AA0001052B00000100000001 /* math_util.c in Sources */,
+				AA0001062B00000100000001 /* curses_ui.c in Sources */,
+				AA0001072B00000100000001 /* help.c in Sources */,
+				AA0001082B00000100000001 /* score.c in Sources */,
+				AA0001092B00000100000001 /* move.c in Sources */,
+				AA00010A2B00000100000001 /* maze.c in Sources */,
+				AA00010B2B00000100000001 /* bem.c in Sources */,
+				AA00010C2B00000100000001 /* things.c in Sources */,
+				AA00010D2B00000100000001 /* actions.c in Sources */,
+				AA00010E2B00000100000001 /* places.c in Sources */,
+				AA00010F2B00000100000001 /* misc.c in Sources */,
+				AA0001102B00000100000001 /* check.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA0009012B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				GCC_C_LANGUAGE_STANDARD = c89;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/src",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				OTHER_CFLAGS = (
+					"-pedantic-errors",
+					"-Wall",
+					"-Wextra",
+					"-Wstrict-prototypes",
+					"-Wmissing-prototypes",
+					"-Wold-style-definition",
+					"-Wshadow",
+					"-Wpointer-arith",
+					"-Wcast-qual",
+					"-Wwrite-strings",
+					"-Wundef",
+					"-Wredundant-decls",
+					"-Wnested-externs",
+					"-Wformat=2",
+					"-Wbad-function-cast",
+				);
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AA0009022B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				GCC_C_LANGUAGE_STANDARD = c89;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/src",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				OTHER_CFLAGS = (
+					"-pedantic-errors",
+					"-Wall",
+					"-Wextra",
+					"-Wstrict-prototypes",
+					"-Wmissing-prototypes",
+					"-Wold-style-definition",
+					"-Wshadow",
+					"-Wpointer-arith",
+					"-Wcast-qual",
+					"-Wwrite-strings",
+					"-Wundef",
+					"-Wredundant-decls",
+					"-Wnested-externs",
+					"-Wformat=2",
+					"-Wbad-function-cast",
+				);
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		AA0009032B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		AA0009042B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0006002B00000100000001 /* Build configuration list for PBXNativeTarget "dd26" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0009032B00000100000001 /* Debug */,
+				AA0009042B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0006012B00000100000001 /* Build configuration list for PBXProject "DoomsDay2000" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0009012B00000100000001 /* Debug */,
+				AA0009022B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0008002B00000100000001 /* Project object */;
+}

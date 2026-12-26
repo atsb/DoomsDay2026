@@ -1,0 +1,491 @@
+a  attack something           r  reload current weapon (-)    (or)
+A  activate an item           R  remove a worn item        h  4  go west
+c  close something            s  search vicinity           l  6  go east
+C  recharge an item           S  toggle auto-search        j  2  go south
+d  drop an item               t  throw an item             k  8  go north
+D  deactivate an item         T  toss one or more items    y  7  go northwest
+e  eat an item                v  version / score           u  9  go northeast
+E  examine an item            w  wield an item             b  1  go southwest
+f  fire weapon                W  wear an item              n  3  go southeast
+F  fix adjacent item          x  exchange weapons      SPACE  5  stay
+g  pick up an item            X  checkpoint game       Arrows    move
+G  get item from container    z  toggle options            H     run west
+i  inspect location           /  general health            L     run east
+I  toggle inventory (*)       ;  look in direction         J     run south
+m  display message log                                     K     run north
+o  open something             <TAB>  command prefix        Y     run NW
+O  snapshot screen            ?      show help             U     run NE
+p  pause until healed         Esc    cancel (Ctrl+Z)       B     run SW
+q  drink/quaff from an item                                N     run SE
+Q  Quit and save game                                      <     go up
+                                                           >     go down
+
+                     Multi-stroke <TAB> Commands
+
+<TAB> c       close an inventory item
+<TAB> C       recharge an object in an adjacent location
+<TAB> d       disable trapped floor or adjacent item
+<TAB> e       empty an inventory item into an adjacent location
+<TAB> D       disable trapped inventory item
+<TAB> f       fill an inventory item from an adjacent reservoir
+<TAB> F       fix an inventory item
+<TAB> g       get an item out of an inventory item (also <TAB> G)
+<TAB> I       show what occupies a particular inventory slot
+<TAB> j       jump over an intervening location
+<TAB> l       look in the specified direction
+<TAB> n       give a name to a friendly creature
+<TAB> N       give a name to a class of strange device
+<TAB> o       open an inventory item
+<TAB> p       pause, but don't awaken due to enemy movement
+<TAB> s       shove/push in the specified direction
+<TAB> t       throw an item an approximate distance
+<TAB> T       toss an item into another inventory item
+<TAB> ?       show quick command keymap
+
+                     Inventory Window Manipulation
+
+I or *        toggle inventory window
+Page Up       scroll inventory backward one page (Ctrl+B)
+Page Down     scroll inventory forward one page (Ctrl+F)
+Up Arrow      scroll inventory backward one item
+Down Arrow    scroll inventory forward one item
+Left Arrow    shift inventory window to left side of screen
+Right Arrow   shift inventory window to right side of screen
+Home          show info on a specific inventory item (<TAB> I)
+Insert        reposition an inventory item (Ctrl+H or Ctrl+P)
+Delete        relocate inventory item to top or bottom (Ctrl+N)
+
+                         Assorted Abbreviations
+
+<itm>   a letter code for an inventory item (a-z)
+<dir>   a direction:
+
+        Direction       Keyboard    Numpad    Arrow / Nav Key
+        ---------       --------    ------    ---------------
+        North              k          8       Up Arrow
+        North East         u          9       Page Up
+        East               l          6       Right Arrow
+        South East         n          3       Page Down
+        South              j          2       Down Arrow
+        South West         b          1       End
+        West               h          4       Left Arrow
+        North West         y          7       Home
+        Stay in place    SPACE        5
+        Down               >
+        Up                 <
+
+[qty]   an optional numeric quantity
+<TAB>   the Tab key on the keyboard, or Ctrl+I
+
+                     Detailed Command Descriptions
+
+a <dir>         ATTACK                                          [action]
+  Perform a hand-to-hand attack on the creature or structure in the
+  adjacent space specified by <dir>, using the currently wielded weapon,
+  or barehanded if no weapon has been wielded.
+
+A <itm>         ACTIVATE ITEM                                   [action]
+  Turn on the specified item.  "-" as <itm> specifies the current weapon,
+  or the reserve if no weapon is currently wielded.
+
+b               SOUTHWEST       (Numpad 1 / End)                [action]
+  Move one space toward the southwest.
+
+B               RUN SOUTHWEST                                   [action]
+  Run toward the southwest and turn corners; cut known corners.
+
+c <dir>         CLOSE                                           [action]
+  Close the object located in the indicated adjacent location.
+
+<TAB> c <itm>   CLOSE ITEM                                      [action]
+  Close an inventory item.
+
+C <itm>         CHARGE ITEM                                     [action]
+  Charge / recharge the specified item.  "-" as <itm> specifies the
+  current weapon, or reserve if no weapon is currently wielded.
+
+<TAB> C <dir>   CHARGE OBJECT                                   [action]
+  Charge / recharge an object in the specified adjacent location.
+
+d [qty] <itm>   DROP ITEM                                       [action]
+  Drop one or more units of the specified item.  Omitting the quantity
+  field defaults to all of them.  "-" as <itm> specifies the current
+  weapon, or reserve if no weapon is currently wielded.
+
+<TAB> d <dir>   DISABLE TRAP                                    [action]
+  Attempt to disable a trapped container or floor section in the
+  specified adjacent location.
+
+D <itm>         DEACTIVATE ITEM                                 [action]
+  Turn off the specified item.  "-" as <itm> specifies the current
+  weapon, or reserve if no weapon is currently wielded.
+
+<TAB> D <itm>   DISABLE ITEM                                    [action]
+  Attempt to disable a trapped inventory item.
+
+e <itm>         EAT ITEM                                        [action]
+  Eat one unit of the specified item.
+
+<TAB> e <dir>   EMPTY                                           [action]
+  Empty an item into an adjacent location.
+
+E <itm>         EXAMINE ITEM                                    [action]
+  Examine the specified item for something of interest.  "-" as <itm>
+  specifies current weapon, or reserve if no current weapon.
+
+f <dir>         FIRE                                            [action]
+  Shoot the currently wielded weapon in the specified direction.
+
+<TAB> f <dir>   FILL                                            [action]
+  Fill an item from an adjacent reservoir of some sort.
+
+F <dir>         FIX                                             [action]
+  Attempt to repair an installation in the specified adjacent location.
+
+<TAB> F <itm>   FIX ITEM                                        [action]
+  Repair the specified inventory item.
+
+g               GET                                             [action]
+  Pick up all items in currently occupied location.
+
+<TAB> g         GET INVENTORY CONTAINER ITEM                    [action]
+  Get an object out of an inventory container.  A quantity can be
+  optionally specified in response to a prompt.
+
+G               GET CONTAINER ITEM                              [action]
+  Get an item from the container in the currently occupied space.
+  A quantity can be optionally specified in response to a prompt.
+
+<TAB> G         GET INVENTORY CONTAINER ITEM                    [action]
+  Get an object out of an inventory container.  A quantity can be
+  optionally specified in response to a prompt.
+
+h               WEST            (Numpad 4 / Left Arrow)         [action]
+  Move one space toward the west.
+
+H               RUN WEST                                        [action]
+  Run toward the west and turn corners; cut known corners.
+
+i <dir>         INSPECT                                         [action]
+  Carefully inspect an adjacent location.
+
+I               TOGGLE INVENTORY WINDOW (*)
+  Display or clear the inventory window, adjusting it with:
+    I / *         Toggle inventory window
+    Page Up       Back up inventory display by one page (Ctrl+B)
+    Page Down     Go forward by one page (Ctrl+F)
+    Up Arrow      Back up by one item
+    Down Arrow    Go forward by one item
+    Left Arrow    Shift window to left side of screen
+    Right Arrow   Shift window to right side of screen
+    Home          Show info on specific item (<TAB> I)
+    Insert        Reposition an item (Ctrl+H or Ctrl+P)
+    Delete        Relocate item to top or bottom (Ctrl+N)
+
+j               SOUTH           (Numpad 2 / Down Arrow)         [action]
+  Move one space toward the south.
+
+<TAB> j <dir>   JUMP                                            [action]
+  Jump across an intervening space in the specified direction.
+
+J               RUN SOUTH                                       [action]
+  Run toward the south and turn corners; cut known corners.
+
+k               NORTH           (Numpad 8 / Up Arrow)           [action]
+  Move one space toward the north.
+
+K               RUN NORTH                                       [action]
+  Run toward the north and turn corners; cut known corners.
+
+l               EAST            (Numpad 6 / Right Arrow)        [action]
+  Move one space toward the east.
+
+<TAB> l <dir>   LOOK
+  Look in the specified direction for something of interest;
+  e.g. objects, enemies, or traps.  Very cursory in nature.
+
+L               RUN EAST                                        [action]
+  Run toward the east and turn corners; cut known corners.
+
+m               MESSAGE REVIEW
+  Show the last 20 messages; must be enabled by "log-messages"
+  in the DOOM.OPT options file.
+
+n               SOUTHEAST       (Numpad 3 / Page Down)          [action]
+  Move one space toward the southeast.
+
+<TAB> n <dir>   NAME FRIEND
+  Give a name to an adjacent friendly creature.
+
+N               RUN SOUTHEAST                                   [action]
+  Run toward the southeast and turn corners; cut known corners.
+
+<TAB> N         NAME OBJECT
+  Give a name to a class of "strange device" until its actual
+  name is discovered.
+
+o <dir>         OPEN                                            [action]
+  Open the object in the indicated adjacent location.
+
+<TAB> o <itm>   OPEN INVENTORY ITEM                             [action]
+  Open an inventory item.
+
+O               OUTPUT SNAPSHOT
+  Writes a snapshot of the current display to DOOM.LOG.
+
+p               PAUSE                                           [action]
+  Attempt to doze/sleep until all hit points have been restored.
+  "Awakening" happens when fully healed, if attacked, an enemy moves
+  from an unexplored to an explored area, or something "threatening"
+  occurs.
+
+<TAB> p         PAUSE SOUNDLY                                   [action]
+  Attempt to sleep until all hit points have been restored.
+  "Awakening" will occur when fully healed or if attacked.
+
+q               QUAFF / DRINK                                   [action]
+  Drink from an item.
+
+Q               QUIT
+  Exit and save game status.
+
+r               RELOAD          (Numpad -)                      [action]
+  Reload the currently wielded weapon.
+
+R <itm>         REMOVE                                          [action]
+  Take off the specified item.  If "-" is specified for <itm>, then
+  remove any armor that is currently being worn.  In many cases this
+  implies deactivation.
+
+s               SEARCH                                          [action]
+  Carefully examine all adjacent spaces for something unusual;
+  the more times you hit "s", the more intensive your search.
+
+<TAB> s <dir>   SHOVE                                           [action]
+  Shove/push in the specified direction.
+
+S               TOGGLE AUTO-SEARCH
+  When set, search each move.  Twice as slow as normal movement.
+
+t <itm> <dir>   THROW                                           [action]
+  Throw one unit of the specified item ("-" for currently wielded
+  weapon) in the specified direction.
+
+<TAB> t <itm> <dir> <dst>  THROW APPROXIMATE                    [action]
+  Throw one unit of the specified item ("-" for currently wielded
+  weapon) in the specified direction for an approximate distance.
+
+T [qty] <itm> <dir>  TOSS ITEM                                  [action]
+  Toss one or more of an item into an adjacent location.
+
+<TAB> T [qty] <itm> <itm>  TOSS                                 [action]
+  Toss one or more of an item into an inventory container.
+
+u               NORTHEAST       (Numpad 9 / Page Up)            [action]
+  Move one space toward the northeast.
+
+U               RUN NORTHEAST                                   [action]
+  Run toward the northeast and turn corners; cut known corners.
+
+v               VERSION
+  Show version information and current score.
+
+w <itm>         WIELD                                           [action]
+  Wield the specified item as the current weapon, where <itm> may
+  actually be a collection of items; e.g. a dozen rocks.
+  Specifying "-" as <itm> results in not wielding any weapon;
+  i.e. barehanded.
+
+W <itm>         WEAR                                            [action]
+  Put on the specified item.  Does not always imply activation.
+  Specifying "-" instead of an item results in taking off currently
+  worn "armor".
+
+x               EXCHANGE
+  Make the currently wielded weapon be held in reserve, and make the
+  current reserve item be the new wielded weapon.  If there is no
+  current reserve, then there will be no new wielded weapon.  If there
+  is no currently wielded weapon, then there will be no new reserved
+  item.
+
+X               CHECKPOINT
+  Dump game state to DOOM.DAT.
+
+y               NORTHWEST       (Numpad 7 / Home)               [action]
+  Move one space toward the northwest.
+
+Y               RUN NORTHWEST                                   [action]
+  Run toward the northwest and turn corners; cut known corners.
+
+z               TOGGLE OPTIONS
+  (a) auto-take       automatically take stuff when found
+  (c) cursor          turn hardware cursor on/off
+  (i) ignore objects  ignore/notice objects while moving
+  (v) verbosity       brief/verbose mode
+
+. <dir>         RUN                                             [action]
+  Run in the specified direction, turning corners as appropriate.
+  Corners are "cut" if fully known.
+
+; <dir>         LOOK / RUN                                      [action]
+  Look in the specified direction, or run without cutting corners.
+
+SPACE           REST            (Numpad 5)                      [action]
+  Rest in current location for one round.
+
+>               DOWN                                            [action]
+  Climb down from the currently occupied space; or down direction.
+
+<               UP                                              [action]
+  Climb up from the currently occupied space; or upward direction.
+
+*               TOGGLE INVENTORY DISPLAY
+  Used to toggle the inventory window on/off at almost any time.
+
+?               HELP
+  Display the basic help text.
+
+<TAB> ?         ASSORTED HELP
+  Display the quick command keymap.
+
+/               HEALTH
+  Show current state of health.
+
+Esc             CANCEL          (Enter / Ctrl+Z)
+  Issued in response to queries to abort or ignore something.
+
+Home            FIND            (<TAB> I)
+  Show information on a specific inventory item.
+
+Insert          REPOSITION ITEM (Ctrl+H or Ctrl+P)
+  Reposition an item to a new inventory slot.
+
+Page Down       NEXT SCREEN     (Ctrl+F)
+  Roll forward the inventory by one page of information.
+
+Page Up         PREVIOUS SCREEN (Ctrl+B)
+  Back up inventory display by one page of information.
+
+Delete          RELOCATE ITEM   (Ctrl+N)
+  Relocate an item to the top or bottom inventory slot.
+
+                     Arrow & Control Key Summary
+
+Up Arrow        Move north (or back up inventory by one item)
+Down Arrow      Move south (or roll forward inventory by one item)
+Left Arrow      Move west (or shift inventory window left)
+Right Arrow     Move east (or shift inventory window right)
+
+Ctrl+B          Back up inventory display by one page of information.
+Ctrl+C          Abort the game without saving status in DOOM.DAT.
+Ctrl+F          Scroll forward the inventory display by one page.
+Ctrl+H          Reposition an item to a new inventory slot (same as Ctrl+P).
+Ctrl+I          <TAB> command prefix.
+Ctrl+N          Relocate an item to the top or bottom inventory slot.
+Ctrl+P          Reposition an item to a new inventory slot (same as Ctrl+H).
+Ctrl+R          Refresh the screen.
+Ctrl+W          Refresh the screen.
+Ctrl+Z          Cancel.
+
+DOOM.OPT Option File Commands:  (one command per line)
+
+User supplied information is shown enclosed by angle brackets.  The
+brackets should not actually be specified as part of the option.  Use
+lowercase except where otherwise instructed.
+
+name:<name>             29 character player / character name; can be any
+                        of the regular ASCII characters; only the first
+                        12 are displayed.  Default: Capt. Hazard
+
+introduction            Introductory information is provided which
+                        describes what the player / character is trying
+                        to accomplish.
+
+no-introduction         The introduction messages are suppressed.
+                        Should not be used the first time you run the
+                        game.
+
+brief                   The introduction is suppressed, as is assorted
+                        descriptive text that would otherwise appear at
+                        various times during the game.  Can be toggled
+                        after the game begins.
+
+blink-cursor            The player's position is shown with a blinking
+                        symbol.
+
+bold-cursor             The player's position is shown with a bolded
+                        symbol.
+
+reverse-cursor          The player's position is shown with a reversed
+                        video symbol character.
+
+bold-bems               Bug-Eyed Monster (BEM) symbols are bolded.
+
+bold-objects            Objects are shown with bolded symbols.
+
+reverse-objects         Objects are shown with reversed video symbols.
+
+bold-installations      Installations are shown with bolded symbols.
+
+reverse-installations   Installations are shown with reversed video
+                        symbols.
+
+highlight-location      The player's position is temporarily shown with
+                        a blinking symbol following movement between
+                        major regions to help you find it more readily.
+
+verbose                 Opposite of "brief".
+
+no-bell                 Turns off the otherwise occasional bell ringing
+                        that flags important (or uncommon) happenings.
+
+scoreboard              Add an entry to the Doom scoreboard upon death
+                        or win.
+
+show-unexplored         Unexplored areas are indicated by a period (.),
+                        making it easier to keep track of where you
+                        haven't been yet.
+
+log-messages            Retain the last 20 messages for later review by
+                        the message review command (m).
+
+male                    The gender of your character is male.
+
+female                  The gender of your character is female.
+
+auto-take               Objects are automatically taken when you move
+                        into their location.  The default is to merely
+                        inform you about an object's presence.
+
+statistics              Provides additional game session statistics upon
+                        exit.
+
+Command Line Options:
+
+The following command line options can be used to override the options
+placed in DOOM.OPT.  Use lowercase and separate keywords with one or
+more spaces.
+
+intro                   Display the introduction.  The default is nointro.
+
+nointro                 Do not display the introduction (default).
+
+rename                  Change the character's name after reading in
+                        DOOM.DAT.
+
+DoomsDay 2026
+A portable ANSI C89 re-implementation of DoomsDay 2000 (DOOM v1.0c),
+originally created by Dave Scheifler (1987).
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.

@@ -1,0 +1,171 @@
+# This file is part of DoomsDay 2026.
+# Licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+# See LICENSE or <https://www.gnu.org/licenses/> for details.
+
+name: Build and Release (Strict ANSI C89)
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            cc: gcc
+            arch: x86_64
+            pkg: true
+          - runner: ubuntu-latest
+            cc: clang
+            arch: x86_64
+            pkg: false
+          - runner: ubuntu-24.04-arm
+            cc: gcc
+            arch: arm64
+            pkg: true
+          - runner: ubuntu-24.04-arm
+            cc: clang
+            arch: arm64
+            pkg: false
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ncurses
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libncurses-dev
+      - name: Build
+        run: make CC=${{ matrix.cc }}
+      - name: Package release archive
+        if: matrix.pkg
+        run: |
+          mkdir -p dist/dd26
+          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB DOOM.LOG DOOM.DAT dist/dd26/
+          tar -czf dd26-linux-${{ matrix.arch }}.tar.gz -C dist dd26
+      - name: Upload artifact
+        if: matrix.pkg
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-linux-${{ matrix.arch }}
+          path: dd26-linux-${{ matrix.arch }}.tar.gz
+
+  macos:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-14
+            arch: arm64
+          - runner: macos-13
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (Makefile)
+        run: make CC=clang
+      - name: Package release archive
+        run: |
+          mkdir -p dist/dd26
+          cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB DOOM.LOG DOOM.DAT dist/dd26/
+          tar -czf dd26-macos-${{ matrix.arch }}.tar.gz -C dist dd26
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-macos-${{ matrix.arch }}
+          path: dd26-macos-${{ matrix.arch }}.tar.gz
+
+  windows:
+    strategy:
+      matrix:
+        include:
+          - arch: x64
+            triplet: x64-windows
+          - arch: x86
+            triplet: x86-windows
+          - arch: arm64
+            triplet: arm64-windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDCurses via vcpkg
+        shell: pwsh
+        run: |
+          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install pdcurses:${{ matrix.triplet }}
+      - name: Build with NMAKE
+        shell: cmd
+        env:
+          VCPKG_ROOT: ${{ env.VCPKG_INSTALLATION_ROOT }}
+        run: |
+          call build_nmake.bat ${{ matrix.arch }} all
+      - name: Package release archive
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\dd26 | Out-Null
+          Copy-Item dd26.exe, README.md, LICENSE, DOOM.HLP, DOOM.OPT, DOOM.SCB, DOOM.LOG, DOOM.DAT dist\dd26\
+          $dll = "$env:VCPKG_INSTALLATION_ROOT\installed\${{ matrix.triplet }}\bin\pdcurses.dll"
+          if (Test-Path $dll) { Copy-Item $dll dist\dd26\ }
+          Compress-Archive -Path dist\dd26\* -DestinationPath dd26-windows-${{ matrix.arch }}.zip -Force
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-windows-${{ matrix.arch }}
+          path: dd26-windows-${{ matrix.arch }}.zip
+
+  bsd:
+    strategy:
+      matrix:
+        include:
+          - name: FreeBSD
+            slug: freebsd-amd64
+            action: vmactions/freebsd-vm@v1
+          - name: OpenBSD
+            slug: openbsd-amd64
+            action: vmactions/openbsd-vm@v1
+          - name: NetBSD
+            slug: netbsd-amd64
+            action: vmactions/netbsd-vm@v1
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package on ${{ matrix.name }}
+        uses: ${{ matrix.action }}
+        with:
+          usesh: true
+          run: |
+            make
+            mkdir -p dist/dd26
+            cp dd26 README.md LICENSE DOOM.HLP DOOM.OPT DOOM.SCB DOOM.LOG DOOM.DAT dist/dd26/
+            tar -czf dd26-${{ matrix.slug }}.tar.gz -C dist dd26
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd26-${{ matrix.slug }}
+          path: dd26-${{ matrix.slug }}.tar.gz
+
+  release:
+    needs: [linux, macos, windows, bsd]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        working-directory: release-artifacts
+        run: sha256sum dd26-* > SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-artifacts/dd26-*
+            release-artifacts/SHA256SUMS.txt
