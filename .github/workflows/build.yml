@@ -254,7 +254,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /tmp/ncurses-${{ matrix.triplet }}
-          key: ncurses-6.5-static-${{ matrix.triplet }}
+          key: ncurses-6.5-static-v2-${{ matrix.triplet }}
 
       - name: Build static ncurses for ${{ matrix.triplet }}
         if: steps.cache-ncurses.outputs.cache-hit != 'true'
@@ -273,6 +273,7 @@ jobs:
             --build=x86_64-pc-linux-gnu \
             --host="${{ matrix.triplet }}" \
             --prefix="$NCURSES_PREFIX" \
+            --libdir="$NCURSES_PREFIX/lib" \
             --with-build-cc=gcc \
             --without-cxx \
             --without-cxx-binding \
@@ -286,9 +287,11 @@ jobs:
             --without-gpm \
             --without-pcre2 \
             --with-normal \
+            --disable-stripping \
             --with-fallbacks=vt100,vt220,xterm,xterm-256color,linux,ansi,screen
-          make -j"$(nproc)" libs
+          make -j"$(nproc)"
           make install.libs install.includes
+          test -f "$NCURSES_PREFIX/lib/libncurses.a"
 
       - name: Cross-compile and link dd26 (strict ANSI C89)
         env:
